@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuro Pet: a pocket neuron that runs on brain chemistry</title>
+<meta name="description" content="A pastel pocket pet made of one neuron. Keep its dopamine, serotonin, stress and sleep pressure in balance and learn what each one does.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffc3dd;--lilac:#cdb9ff;--mint:#bdf0d2;--butter:#fff0a6;--sky:#bde0ff;--ink:#3b2f4a;--dim:#7a6d8a;--lcd:#c9dcb9;--lcdink:#2c3a2a;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font:400 14px/1.55 var(--mono)}
+body{background-color:#f6f1f4;
+  background-image:linear-gradient(#ffffffaa 2px,transparent 2px),linear-gradient(90deg,#ffffffaa 2px,transparent 2px),
+   linear-gradient(135deg,#ffd9ec 0%,#e6dcff 35%,#d4f5e3 70%,#fff4bf 100%);
+  background-size:64px 64px,64px 64px,100% 100%;background-attachment:fixed}
+.stage{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,44px);display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+h1{font:800 clamp(34px,5vw,60px)/.95 var(--display);letter-spacing:-.04em;margin:0 0 6px}
+.tag{margin:0 0 22px;color:var(--dim);max-width:40ch}
+/* the device */
+.toy{position:relative;display:grid;justify-items:center;padding-top:44px}
+.ring{position:absolute;top:0;width:74px;height:74px;border:9px solid #b7a8d9;border-radius:50%;box-shadow:inset 0 2px 0 #fff8,0 4px 8px -4px #0004;z-index:0}
+.shell{position:relative;z-index:1;width:min(360px,86vw);aspect-ratio:.86;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;margin-top:22px;
+  background:radial-gradient(circle at 32% 20%,#fff 0,#ffffff00 32%),linear-gradient(160deg,#ffb8d9 0%,#d7b9ff 55%,#a9cbff 100%);
+  box-shadow:inset 0 -16px 28px #6b4fb344,inset 0 12px 20px #fff9,0 34px 50px -22px #5b3f9a88,0 0 0 4px #ffffff55;display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:12% 10% 11%}
+.bezel{width:78%;aspect-ratio:1;border-radius:18px;background:#7d6aa8;padding:5.5%;box-shadow:inset 0 3px 8px #0006,0 2px 0 #fff8;margin-top:6%}
+.lcd{position:relative;width:100%;height:100%;border-radius:8px;background:var(--lcd);overflow:hidden;box-shadow:inset 0 0 14px #2c3a2a66;display:grid;grid-template-rows:auto 1fr auto}
+.lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#00000010 0 1px,transparent 1px 3px)}
+.lcd .top{display:flex;justify-content:space-between;padding:6px 8px 0;font:500 10px var(--mono);color:var(--lcdink)}
+.lcd canvas{width:100%;height:100%;image-rendering:pixelated;display:block;align-self:center}
+.lcd .bot{padding:0 8px 6px;font:500 10px var(--mono);color:var(--lcdink);text-align:center;min-height:1.6em}
+.btns{display:flex;gap:16%;margin-top:7%}
+.btn{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 28%,#fff,#ffe7a0 40%,#f3c14a);box-shadow:0 5px 0 #c9942a,0 8px 10px -2px #0004;transition:transform .08s,box-shadow .08s;font:800 14px var(--display);color:#7a5314}
+.btn:nth-child(2){background:radial-gradient(circle at 35% 28%,#fff,#ffc3dd 40%,#f58ab9);box-shadow:0 5px 0 #c4568a,0 8px 10px -2px #0004;color:#7a1c47}
+.btn:nth-child(3){background:radial-gradient(circle at 35% 28%,#fff,#bde0ff 40%,#6fb3f2);box-shadow:0 5px 0 #3b7fc0,0 8px 10px -2px #0004;color:#17436e}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.btn:focus-visible,.act:focus-visible,.mini:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* side */
+.card{background:#ffffffb8;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px 20px;margin-bottom:22px;backdrop-filter:blur(6px)}
+.card h2{font:800 20px var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.mood{font:800 clamp(22px,3vw,30px)/1.1 var(--display);margin:0 0 4px}
+.bars{display:grid;gap:14px}
+.bar b{display:flex;justify-content:space-between;font:500 12.5px var(--mono);margin-bottom:5px}
+.bar small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
+.track{height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.track i{display:block;height:100%;width:50%;border-right:2px solid var(--ink);transition:width .4s cubic-bezier(.3,1.4,.5,1)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.act{font:500 13px var(--mono);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:11px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:left;transition:transform .1s,box-shadow .1s}
+.act:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.act:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.act b{display:block;font:800 15px var(--display)}.act span{color:var(--dim);font-size:11.5px}
+.tip{margin:14px 0 0;min-height:4.2em;padding:12px 14px;background:var(--butter);border:2px dashed var(--ink);border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mini{font:500 12px var(--mono);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}
+.mini:hover{background:var(--mint)}
+.note{color:var(--dim);font-size:12px;max-width:60ch}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.toy{order:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="toy" aria-label="Neuro Pet device">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="shell">
+      <div class="bezel"><div class="lcd">
+        <div class="top"><span id="lAge">day 1</span><span id="lSyn">syn 4</span></div>
+        <canvas id="pet" width="32" height="32" aria-label="Your neuron pet"></canvas>
+        <div class="bot" id="lMsg">hello!</div>
+      </div></div>
+      <div class="btns"><button class="btn" id="bA" aria-label="Previous action">A</button><button class="btn" id="bB" aria-label="Do selected action">B</button><button class="btn" id="bC" aria-label="Next action">C</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h1>Neuro Pet</h1>
+    <p class="tag">A pocket pet made of one neuron. Its mood runs on four brain chemicals. Keep them in balance.</p>
+
+    <div class="card" aria-live="polite">
+      <p class="mood" id="mood">Chill</p>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Care for it</h2>
+      <div class="acts" id="acts"></div>
+      <p class="tip" id="tip">Press an action, or use A, B and C on the toy (A and C pick, B does it).</p>
+      <div class="row"><button class="mini" id="csv">Download log (CSV)</button><button class="mini" id="reset">New pet</button></div>
+    </div>
+    <p class="note">A simplified teaching toy. Real brain chemistry is far more tangled than four bars.</p>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(100, v));
+const STATS = [
+  { k:'dop', n:'Dopamine', c:'#ffc3dd', d:'motivation and reward prediction' },
+  { k:'ser', n:'Serotonin', c:'#bdf0d2', d:'mood regulation, helped by daylight' },
+  { k:'cor', n:'Cortisol', c:'#ffb59a', d:'the stress hormone (lower is calmer)' },
+  { k:'ade', n:'Sleep pressure', c:'#bde0ff', d:'adenosine, builds up while awake' }];
+const ACTIONS = [
+  { id:'play',   n:'Play',     s:'dopamine up',  f:s => { s.dop += 24; s.cor += 6; s.ade += 8; }, tip:'Play: rewarding activity raises dopamine. It tracks reward and motivation, not just pleasure, so it also drives wanting more.' },
+  { id:'walk',   n:'Sunny walk', s:'serotonin up', f:s => { s.ser += 22; s.cor -= 10; s.ade += 5; }, tip:'Sunny walk: daylight and movement support serotonin signalling and bring stress down.' },
+  { id:'learn',  n:'Learn',    s:'grow synapses', f:s => { s.dop += 10; s.ade += 12; s.cor += 4; s.syn++; }, tip:'Learn: new connections strengthen with use. Your pet just grew another dendrite. This is neuroplasticity.' },
+  { id:'nap',    n:'Nap',      s:'sleep pressure down', f:s => { s.ade -= 42; s.cor -= 12; s.dop -= 6; s.sleeping = 3; }, tip:'Nap: sleep clears adenosine, the molecule that builds up while you are awake and makes you sleepy.' },
+  { id:'coffee', n:'Coffee',   s:'blocks adenosine', f:s => { s.block = 25; s.dop += 6; s.cor += 8; }, tip:'Coffee: caffeine does not remove sleep pressure, it blocks adenosine receptors. When it wears off, the tiredness comes back.' },
+  { id:'cuddle', n:'Cuddle',   s:'calms stress', f:s => { s.cor -= 22; s.ser += 8; }, tip:'Cuddle: calm social contact lowers stress hormones and nudges mood up.' }];
+let S, sel = 0, log = [], tick = 0;
+function fresh(){ S = { dop:55, ser:55, cor:30, ade:25, syn:4, day:1, block:0, sleeping:0, born:Date.now() }; log = []; msg('hello!'); renderBars(); }
+STATS.forEach(s => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b><span>${s.n}</span><span id="v_${s.k}">0</span></b><div class="track"><i id="b_${s.k}" style="background:${s.c}"></i></div><small>${s.d}</small>`; $('bars').appendChild(d); });
+ACTIONS.forEach((a, i) => { const b = document.createElement('button'); b.className = 'act'; b.innerHTML = `<b>${a.n}</b><span>${a.s}</span>`; b.onclick = () => { sel = i; doAct(); }; $('acts').appendChild(b); });
+
+const eff = () => clamp(S.block > 0 ? S.ade * .45 : S.ade);
+function mood(){
+  if (S.sleeping > 0) return 'Sleeping';
+  if (eff() > 72) return 'Sleepy';
+  if (S.cor > 68) return 'Stressed';
+  if (S.dop > 88 && S.cor > 40) return 'Wired';
+  if (S.ser < 25 || S.dop < 18) return 'Down';
+  if (S.ser > 55 && S.cor < 45 && S.dop > 40) return 'Happy';
+  return 'Chill';
+}
+function renderBars(){
+  const v = { dop:S.dop, ser:S.ser, cor:S.cor, ade:eff() };
+  STATS.forEach(s => { $('b_' + s.k).style.width = clamp(v[s.k]) + '%'; $('v_' + s.k).textContent = Math.round(clamp(v[s.k])); });
+  $('mood').textContent = mood(); $('lSyn').textContent = 'syn ' + S.syn; $('lAge').textContent = 'day ' + S.day;
+}
+function msg(t){ $('lMsg').textContent = t; }
+function doAct(){
+  const a = ACTIONS[sel]; a.f(S); ['dop', 'ser', 'cor', 'ade'].forEach(k => S[k] = clamp(S[k]));
+  $('tip').textContent = a.tip; msg(a.n.toLowerCase() + '!'); bounce = 14; renderBars();
+  log.push({ time:new Date().toISOString(), action:a.id, dopamine:Math.round(S.dop), serotonin:Math.round(S.ser), cortisol:Math.round(S.cor), sleep_pressure:Math.round(eff()), synapses:S.syn });
+}
+$('bA').onclick = () => { sel = (sel + ACTIONS.length - 1) % ACTIONS.length; msg('< ' + ACTIONS[sel].n.toLowerCase()); };
+$('bC').onclick = () => { sel = (sel + 1) % ACTIONS.length; msg(ACTIONS[sel].n.toLowerCase() + ' >'); };
+$('bB').onclick = doAct;
+addEventListener('keydown', e => { if (e.target.tagName === 'BUTTON') return; if (e.key === 'ArrowLeft') $('bA').click(); if (e.key === 'ArrowRight') $('bC').click(); if (e.key === 'Enter') $('bB').click(); });
+$('reset').onclick = fresh;
+$('csv').onclick = () => { if (!log.length){ $('tip').textContent = 'Care for your pet first, then download the log.'; return; }
+  const rows = ['time,action,dopamine,serotonin,cortisol,sleep_pressure,synapses', ...log.map(r => Object.values(r).join(','))];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type:'text/csv' })); a.download = 'neuro_pet_log.csv'; a.click(); };
+
+// world clock: things drift back and sleep pressure rises
+setInterval(() => {
+  tick++; if (S.sleeping > 0){ S.sleeping--; } else S.ade = clamp(S.ade + .9);
+  if (S.block > 0){ S.block--; if (S.block === 0){ S.ade = clamp(S.ade + 15); msg('crash...'); $('tip').textContent = 'The caffeine wore off and the sleep pressure came back, with a little extra.'; } }
+  S.dop += (50 - S.dop) * .03; S.ser += (50 - S.ser) * .02; S.cor += (30 - S.cor) * .03; ['dop', 'ser', 'cor'].forEach(k => S[k] = clamp(S[k]));
+  if (tick % 120 === 0) S.day++;
+  renderBars();
+}, 1000);
+
+// ---------- the pixel pet ----------
+const cv = $('pet'), g = cv.getContext('2d'); let frame = 0, bounce = 0;
+const INK = '#2c3a2a';
+function px(x, y){ g.fillRect(Math.round(x), Math.round(y), 1, 1); }
+function disc(cx, cy, r){ for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * .6) px(cx + x, cy + y); }
+function line(x0, y0, x1, y1){ const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); }
+function draw(){
+  frame++; g.clearRect(0, 0, 32, 32); g.fillStyle = INK;
+  const m = mood(), by = Math.round(Math.abs(Math.sin(frame * .12)) * (m === 'Wired' ? 3 : m === 'Happy' ? 2 : m === 'Sleeping' ? 0 : 1) + (bounce > 0 ? Math.sin(bounce * .6) * 3 : 0)); if (bounce > 0) bounce--;
+  const cx = 16, cy = 17 - by;
+  // dendrites: one per synapse, up to 12, wiggling a little
+  const nd = Math.min(12, S.syn);
+  for (let i = 0; i < nd; i++){ const a = i / nd * Math.PI * 2 - Math.PI / 2 + Math.sin(frame * .05 + i) * .12, l = 5 + (i % 3) * 1.5;
+    const x1 = cx + Math.cos(a) * (9 + l), y1 = cy + Math.sin(a) * (9 + l); line(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8, x1, y1); px(x1 + 1, y1); }
+  disc(cx, cy, 8);
+  g.fillStyle = '#c9dcb9';
+  // face
+  const blink = frame % 90 < 4;
+  const eye = (x, y) => { if (m === 'Sleeping' || m === 'Sleepy' || blink){ px(x - 1, y); px(x, y); px(x + 1, y); }
+    else if (m === 'Happy'){ px(x - 1, y + 1); px(x, y); px(x + 1, y + 1); }
+    else if (m === 'Wired'){ px(x, y - 1); px(x - 1, y); px(x, y); px(x + 1, y); px(x, y + 1); }
+    else if (m === 'Down'){ px(x - 1, y); px(x, y + 1); px(x + 1, y + 1); }
+    else { px(x, y); px(x, y + 1); px(x - 1, y); px(x - 1, y + 1); } };
+  eye(cx - 3, cy - 2); eye(cx + 4, cy - 2);
+  if (m === 'Happy'){ px(cx - 2, cy + 2); px(cx - 1, cy + 3); px(cx, cy + 3); px(cx + 1, cy + 3); px(cx + 2, cy + 2); }
+  else if (m === 'Down'){ px(cx - 2, cy + 4); px(cx - 1, cy + 3); px(cx, cy + 3); px(cx + 1, cy + 3); px(cx + 2, cy + 4); }
+  else if (m === 'Stressed'){ for (let i = -3; i <= 3; i++) px(cx + i, cy + 3 + (i % 2 ? 0 : 1)); }
+  else if (m === 'Wired'){ px(cx - 1, cy + 3); px(cx, cy + 3); px(cx + 1, cy + 3); px(cx - 1, cy + 4); px(cx, cy + 4); px(cx + 1, cy + 4); }
+  else if (m === 'Sleepy' || m === 'Sleeping'){ px(cx, cy + 3); px(cx + 1, cy + 3); }
+  else { px(cx - 1, cy + 3); px(cx, cy + 3); px(cx + 1, cy + 3); }
+  g.fillStyle = INK;
+  if (m === 'Stressed'){ const d = (frame >> 3) % 3; px(cx + 8, cy - 7 + d); px(cx + 8, cy - 6 + d); px(cx + 7, cy - 5 + d); }
+  if (m === 'Sleeping' || m === 'Sleepy'){ const z = (frame >> 4) % 3; px(cx + 9 + z, cy - 9 - z); px(cx + 10 + z, cy - 9 - z); px(cx + 9 + z, cy - 8 - z); px(cx + 10 + z, cy - 7 - z); px(cx + 11 + z, cy - 7 - z); }
+  if (m === 'Wired'){ for (const [a, b] of [[-11, -8], [11, -8], [-12, 3], [12, 2]]) if ((frame >> 2) % 2) { px(cx + a, cy + b); px(cx + a + 1, cy + b); } }
+  // shadow
+  g.fillStyle = '#2c3a2a55'; for (let x = -6; x <= 6; x++) px(cx + x, 29);
+  requestAnimationFrame(draw);
+}
+fresh(); draw();
+</script>
+</body>
+</html>
